@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Annotations>
+    <Annotation>
+        <Start_s>0.03908565373868085</Start_s>
+        <End_s>8.697115907889994</End_s>
+        <FqMin_Hz>80</FqMin_Hz>
+        <FqMax_Hz>1100</FqMax_Hz>
+        <AmplMin_V>-0.00867301528419727</AmplMin_V>
+        <AmplMax_V>0.0077206289149765045</AmplMax_V>
+        <Id>4</Id>
+    </Annotation>
+    <Annotation>
+        <Start_s>9.073179612397595</Start_s>
+        <End_s>11.595672343372641</End_s>
+        <FqMin_Hz>80</FqMin_Hz>
+        <FqMax_Hz>1100</FqMax_Hz>
+        <AmplMin_V>-0.14669189453124998</AmplMin_V>
+        <AmplMax_V>0.14244995117187503</AmplMax_V>
+        <Id>4</Id>
+    </Annotation>
+</Annotations>

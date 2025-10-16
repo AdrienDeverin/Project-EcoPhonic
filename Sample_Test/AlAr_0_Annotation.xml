@@ -1,0 +1,29 @@
+﻿<Annotations>
+    <Annotation>
+        <Start_s>0.31325107231434757</Start_s>
+        <End_s>58.33996823527073</End_s>
+        <FqMin_Hz>1500</FqMin_Hz>
+        <FqMax_Hz>7100</FqMax_Hz>
+        <AmplMin_V>-0.16718333014500228</AmplMin_V>
+        <AmplMax_V>0.16673883592877942</AmplMax_V>
+        <Id>3</Id>
+    </Annotation>
+    <Annotation>
+        <Start_s>59.94103136914937</Start_s>
+        <End_s>83.10147393940457</End_s>
+        <FqMin_Hz>1500</FqMin_Hz>
+        <FqMax_Hz>7100</FqMax_Hz>
+        <AmplMin_V>-0.057343283994836486</AmplMin_V>
+        <AmplMax_V>0.0571014957142996</AmplMax_V>
+        <Id>3</Id>
+    </Annotation>
+    <Annotation>
+        <Start_s>83.92488996160105</Start_s>
+        <End_s>100.6574347870567</End_s>
+        <FqMin_Hz>1500</FqMin_Hz>
+        <FqMax_Hz>7100</FqMax_Hz>
+        <AmplMin_V>-0.09991455078125</AmplMin_V>
+        <AmplMax_V>0.099853515625</AmplMax_V>
+        <Id>3</Id>
+    </Annotation>
+</Annotations>
