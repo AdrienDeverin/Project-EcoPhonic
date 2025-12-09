@@ -1,0 +1,8 @@
+../Core/Src/audio.c:106:6:AudioPlay_demo	528	static
+../Core/Src/audio.c:276:13:Audio_SetHint	8	static
+../Core/Src/audio.c:301:20:AUDIO_Start	24	static
+../Core/Src/audio.c:327:9:AUDIO_Process	16	static
+../Core/Src/audio.c:386:17:GetData	32	static
+../Core/Src/audio.c:411:6:BSP_AUDIO_OUT_TransferComplete_CallBack	4	static
+../Core/Src/audio.c:425:6:BSP_AUDIO_OUT_HalfTransfer_CallBack	4	static
+../Core/Src/audio.c:439:6:BSP_AUDIO_OUT_Error_CallBack	8	static

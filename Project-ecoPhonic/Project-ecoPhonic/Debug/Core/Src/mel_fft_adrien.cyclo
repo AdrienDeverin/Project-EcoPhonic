@@ -1,0 +1,9 @@
+../Core/Src/mel_fft_adrien.c:27:21:hz_to_mel	1
+../Core/Src/mel_fft_adrien.c:31:21:mel_to_hz	1
+../Core/Src/mel_fft_adrien.c:35:24:clamp_u16	3
+../Core/Src/mel_fft_adrien.c:44:13:make_hann_periodic	2
+../Core/Src/mel_fft_adrien.c:56:13:build_mel_triangles_slaney	8
+../Core/Src/mel_fft_adrien.c:116:6:melrfft_init	2
+../Core/Src/mel_fft_adrien.c:149:6:melrfft_compute	12
+../Core/Src/mel_fft_adrien.c:218:8:do_fft	4
+../Core/Src/mel_fft_adrien.c:264:5:build_logmel_spec	20

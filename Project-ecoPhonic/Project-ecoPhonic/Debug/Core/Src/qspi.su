@@ -1,0 +1,4 @@
+../Core/Src/qspi.c:52:6:QSPI_demo	16	static
+../Core/Src/qspi.c:161:13:QSPI_SetHint	8	static
+../Core/Src/qspi.c:190:13:Fill_Buffer	32	static
+../Core/Src/qspi.c:208:16:Buffercmp	24	static

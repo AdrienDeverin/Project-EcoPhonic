@@ -1,0 +1,13 @@
+../X-CUBE-AI/App/ecophonic.c:549:9:ecophonic_configure_activations	2
+../X-CUBE-AI/App/ecophonic.c:594:9:ecophonic_configure_weights	2
+../X-CUBE-AI/App/ecophonic.c:648:9:ai_ecophonic_get_info	4
+../X-CUBE-AI/App/ecophonic.c:695:9:ai_ecophonic_get_report	4
+../X-CUBE-AI/App/ecophonic.c:742:10:ai_ecophonic_get_error	1
+../X-CUBE-AI/App/ecophonic.c:749:10:ai_ecophonic_create	1
+../X-CUBE-AI/App/ecophonic.c:760:10:ai_ecophonic_create_and_init	8
+../X-CUBE-AI/App/ecophonic.c:795:12:ai_ecophonic_inputs_get	2
+../X-CUBE-AI/App/ecophonic.c:806:12:ai_ecophonic_outputs_get	2
+../X-CUBE-AI/App/ecophonic.c:817:11:ai_ecophonic_destroy	1
+../X-CUBE-AI/App/ecophonic.c:824:9:ai_ecophonic_init	2
+../X-CUBE-AI/App/ecophonic.c:841:8:ai_ecophonic_run	1
+../X-CUBE-AI/App/ecophonic.c:849:8:ai_ecophonic_forward	1

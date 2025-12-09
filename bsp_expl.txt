@@ -1,0 +1,1 @@
+C:\Users\adrie\STM32Cube\Repository\stm32cube_fw_f4_v1283.zip\STM32Cube_FW_F4_V1.28.0\Projects\STM32F413H-Discovery\Examples\BSP\Src

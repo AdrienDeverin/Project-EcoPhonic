@@ -61,6 +61,14 @@ def load_sample_FFT_Mode(file, annot_file, nb_classes, sample_rate=36000, durati
         seg_end_sample = i + segment_length
         segment_audio = waveform[seg_start_sample:seg_end_sample]
        
+
+        # path = r"C:\Github\These\Code\Embedded_Script\Project-EcoPhonic\CoPa_0_start_audio_3s.txt"
+        # with open(path, "w", encoding="utf-8") as f:
+        #     for i in range(0, len(segment_audio), 15):
+        #         chunk = segment_audio[i:i+15]
+        #         f.write(",".join(f"{float(x):.6f}" for x in chunk) + ",\n")
+
+                
         # Utilise un melspectrogramme : le nombre de bins sera n_mels (répartis sur une échelle mel)
         spec = librosa.feature.melspectrogram(y=segment_audio, sr=sr, n_mels=n_mels, n_fft=n_fft, hop_length=hop_length,center=False)
         log_mel = librosa.power_to_db(spec, ref=np.max)  # Conversion en décibels (ou utilisation de 20 * log10)

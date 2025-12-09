@@ -1,0 +1,5 @@
+../Core/Src/audio_rec_dfsdm.c:72:6:AudioRecDfsdm_demo	3
+../Core/Src/audio_rec_dfsdm.c:149:13:AudioRec_SetHint	1
+../Core/Src/audio_rec_dfsdm.c:172:6:BSP_AUDIO_IN_TransferComplete_CallBack	1
+../Core/Src/audio_rec_dfsdm.c:182:6:BSP_AUDIO_IN_HalfTransfer_CallBack	1
+../Core/Src/audio_rec_dfsdm.c:192:6:BSP_AUDIO_IN_Error_Callback	1

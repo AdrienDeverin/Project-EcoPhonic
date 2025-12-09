@@ -1,0 +1,10 @@
+../Core/Src/touchscreen.c:72:6:Touchscreen_demo1	23
+../Core/Src/touchscreen.c:176:6:Touchscreen_demo2	5
+../Core/Src/touchscreen.c:216:6:Touchscreen_demo3	16
+../Core/Src/touchscreen.c:294:17:Touchscreen_Handle_NewTouch	9
+../Core/Src/touchscreen.c:376:13:Touchscreen_SetHint_Demo	5
+../Core/Src/touchscreen.c:434:6:Touchscreen_DrawBackground_Circles	7
+../Core/Src/touchscreen.c:521:6:Touchscreen_DrawControl_Buttons	1
+../Core/Src/touchscreen.c:576:9:TouchScreen_GetTouchPosition	12
+../Core/Src/touchscreen.c:628:9:TouchScreen_GetTouchButtonPosition	4
+../Core/Src/touchscreen.c:654:16:Get_ButtonNum	15

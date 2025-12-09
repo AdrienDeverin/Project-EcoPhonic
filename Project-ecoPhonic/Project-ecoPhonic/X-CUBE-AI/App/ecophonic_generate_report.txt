@@ -1,0 +1,218 @@
+ST Edge AI Core v2.2.0-20266 2adc00962
+Created date          : 2025-12-09 10:41:23
+Parameters            : generate --target stm32f4 --name ecophonic -m C:/Github/These/Code/Embedded_Script/Project-EcoPhonic/model_Ecophonic_FFT.h5 --compression none --verbosity 1 --workspace C:/Users/adrie/AppData/Local/Temp/mxAI_workspace8658722265520010305342791866040582 --output C:/Users/adrie/.stm32cubemx/ecophonic_output
+
+Exec/report summary (generate)
+------------------------------------------------------------------------------------------------------------
+model file         :   C:\Github\These\Code\Embedded_Script\Project-EcoPhonic\model_Ecophonic_FFT.h5        
+type               :   keras                                                                                
+c_name             :   ecophonic                                                                            
+compression        :   none                                                                                 
+options            :   allocate-inputs, allocate-outputs                                                    
+optimization       :   balanced                                                                             
+target/series      :   stm32f4                                                                              
+workspace dir      :   C:\Users\adrie\AppData\Local\Temp\mxAI_workspace8658722265520010305342791866040582   
+output dir         :   C:\Users\adrie\.stm32cubemx\ecophonic_output                                         
+model_fmt          :   float                                                                                
+model_name         :   model_Ecophonic_FFT                                                                  
+model_hash         :   0x53a6b84419ccbdbae1860f91d91ea35b                                                   
+params #           :   67,882 items (265.16 KiB)                                                            
+------------------------------------------------------------------------------------------------------------
+input 1/1          :   'input_1', f32(1x300x64x1), 75.00 KBytes, activations                                
+output 1/1         :   'dense_1', f32(1x10), 40 Bytes, activations                                          
+macc               :   16,612,998                                                                           
+weights (ro)       :   271,528 B (265.16 KiB) (1 segment)                                                   
+activations (rw)   :   162,884 B (159.07 KiB) (1 segment) *                                                 
+ram (total)        :   162,884 B (159.07 KiB) = 162,884 + 0 + 0                                             
+------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers are allocated in the activations buffer
+
+Model name - model_Ecophonic_FFT
+------ -------------------------------------- ----------------------- ---------------- ----------- ----------------- --- ----------------- ---------------------- ------------------------------- 
+m_id   layer (type,original)                  oshape                  param/size              macc      connected to   | c_size            c_macc                 c_type                          
+------ -------------------------------------- ----------------------- ---------------- ----------- ----------------- --- ----------------- ---------------------- ------------------------------- 
+0      input_1 (Input, InputLayer)            [b:1,h:300,w:64,c:1]                                                     |                                          
+------ -------------------------------------- ----------------------- ---------------- ----------- ----------------- --- ----------------- ---------------------- ------------------------------- 
+1      conv2d_conv2d (Conv2D, Conv2D)         [b:1,h:300,w:64,c:8]    80/320             1,382,408           input_1   | -320(-100.0%)     -1,382,408(-100.0%)    
+       conv2d (Nonlinearity, Conv2D)          [b:1,h:300,w:64,c:8]                         153,600     conv2d_conv2d   |                   -153,600(-100.0%)      
+------ -------------------------------------- ----------------------- ---------------- ----------- ----------------- --- ----------------- ---------------------- ------------------------------- 
+2      max_pooling2d (Pool, MaxPooling2D)     [b:1,h:150,w:32,c:8]                         153,600            conv2d   | +320(+100.0%)     +1,536,008(+1000.0%)   Conv2D_[0]                      
+------ -------------------------------------- ----------------------- ---------------- ----------- ----------------- --- ----------------- ---------------------- ------------------------------- 
+3      conv2d_1_conv2d (Conv2D, Conv2D)       [b:1,h:150,w:32,c:16]   1,168/4,672        5,529,616     max_pooling2d   | -4,672(-100.0%)   -5,529,616(-100.0%)    
+       conv2d_1 (Nonlinearity, Conv2D)        [b:1,h:150,w:32,c:16]                         76,800   conv2d_1_conv2d   |                   -76,800(-100.0%)       
+------ -------------------------------------- ----------------------- ---------------- ----------- ----------------- --- ----------------- ---------------------- ------------------------------- 
+4      max_pooling2d_1 (Pool, MaxPooling2D)   [b:1,h:150,w:16,c:16]                         76,800          conv2d_1   | +4,672(+100.0%)   +5,606,416(+7300.0%)   Conv2D_[1]                      
+------ -------------------------------------- ----------------------- ---------------- ----------- ----------------- --- ----------------- ---------------------- ------------------------------- 
+5      reshape (Reshape, Reshape)             [b:1,h:150,c:256]                                      max_pooling2d_1   |                                          
+------ -------------------------------------- ----------------------- ---------------- ----------- ----------------- --- ----------------- ---------------------- ------------------------------- 
+7      gru (GRU, GRU)                         [b:1,c:64]              61,824/247,296     9,235,200           reshape   |                                          GRU_[2]                         
+------ -------------------------------------- ----------------------- ---------------- ----------- ----------------- --- ----------------- ---------------------- ------------------------------- 
+8      dense_dense (Dense, Dense)             [b:1,c:64]              4,160/16,640           4,160               gru   |                   +64(+1.5%)             Dense_/Nonlinearity_[3, 4]      
+       dense (Nonlinearity, Dense)            [b:1,c:64]                                        64       dense_dense   |                   -64(-100.0%)           
+------ -------------------------------------- ----------------------- ---------------- ----------- ----------------- --- ----------------- ---------------------- ------------------------------- 
+10     dense_1_dense (Dense, Dense)           [b:1,c:10]              650/2,600                650             dense   |                   +100(+15.4%)           Dense_/Nonlinearity_[o][5, 6]   
+       dense_1 (Nonlinearity, Dense)          [b:1,c:10]                                       100     dense_1_dense   |                   -100(-100.0%)          
+------ -------------------------------------- ----------------------- ---------------- ----------- ----------------- --- ----------------- ---------------------- ------------------------------- 
+model/c-model: macc=16,612,998/16,612,998  weights=271,528/271,528  activations=--/162,884 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : model_Ecophonic_FFT
+c-name                : ecophonic
+c-node #              : 7
+c-array #             : 24
+activations size      : 162884 (1 segment)
+weights size          : 271528 (1 segment)
+macc                  : 16612998
+inputs                : ['input_1_output']
+outputs               : ['dense_1_output']
+
+C-Arrays (24)
+------ -------------------------- -------------- ------------------------- ------------- --------- 
+c_id   name (*_array)             item/size      domain/mem-pool           c-type        comment   
+------ -------------------------- -------------- ------------------------- ------------- --------- 
+0      conv2d_1_conv2d_bias       16/64          weights/weights           const float             
+1      conv2d_1_conv2d_output     38400/153600   activations/**default**   float                   
+2      conv2d_1_conv2d_scratch0   72/288         activations/**default**   float                   
+3      conv2d_1_conv2d_scratch1   512/2048       activations/**default**   float                   
+4      conv2d_1_conv2d_weights    1152/4608      weights/weights           const float             
+5      conv2d_conv2d_bias         8/32           weights/weights           const float             
+6      conv2d_conv2d_output       38400/153600   activations/**default**   float                   
+7      conv2d_conv2d_scratch0     9/36           activations/**default**   float                   
+8      conv2d_conv2d_scratch1     1024/4096      activations/**default**   float                   
+9      conv2d_conv2d_weights      72/288         weights/weights           const float             
+10     dense_1_dense_bias         10/40          weights/weights           const float             
+11     dense_1_dense_output       10/40          activations/**default**   float                   
+12     dense_1_dense_weights      640/2560       weights/weights           const float             
+13     dense_1_output             10/40          activations/**default**   float         /output   
+14     dense_dense_bias           64/256         weights/weights           const float             
+15     dense_dense_output         64/256         activations/**default**   float                   
+16     dense_dense_weights        4096/16384     weights/weights           const float             
+17     dense_output               64/256         activations/**default**   float                   
+18     gru_bias                   384/1536       weights/weights           const float             
+19     gru_kernel                 49152/196608   weights/weights           const float             
+20     gru_output0                64/256         activations/**default**   float                   
+21     gru_recurrent              12288/49152    weights/weights           const float             
+22     gru_scratch0               384/1536       activations/**default**   float                   
+23     input_1_output             19200/76800    activations/**default**   float         /input    
+------ -------------------------- -------------- ------------------------- ------------- --------- 
+
+C-Layers (7)
+------ ----------------- ---- --------------- --------- -------- ----------------------------- ---------------------- 
+c_id   name (*_layer)    id   layer_type      macc      rom      tensors                       shape (array id)       
+------ ----------------- ---- --------------- --------- -------- ----------------------------- ---------------------- 
+0      conv2d_conv2d     2    Conv2D          1689608   320      I: input_1_output             f32(1x300x64x1) (23)   
+                                                                 S: conv2d_conv2d_scratch0                            
+                                                                 S: conv2d_conv2d_scratch1                            
+                                                                 W: conv2d_conv2d_weights      f32(8x3x3x1) (9)       
+                                                                 W: conv2d_conv2d_bias         f32(8) (5)             
+                                                                 O: conv2d_conv2d_output       f32(1x150x32x8) (6)    
+------ ----------------- ---- --------------- --------- -------- ----------------------------- ---------------------- 
+1      conv2d_1_conv2d   4    Conv2D          5683216   4672     I: conv2d_conv2d_output       f32(1x150x32x8) (6)    
+                                                                 S: conv2d_1_conv2d_scratch0                          
+                                                                 S: conv2d_1_conv2d_scratch1                          
+                                                                 W: conv2d_1_conv2d_weights    f32(16x3x3x8) (4)      
+                                                                 W: conv2d_1_conv2d_bias       f32(16) (0)            
+                                                                 O: conv2d_1_conv2d_output     f32(1x150x16x16) (1)   
+------ ----------------- ---- --------------- --------- -------- ----------------------------- ---------------------- 
+2      gru               7    GRU             9235200   247296   I: conv2d_1_conv2d_output     f32(1x150x16x16) (1)   
+                                                                 S: gru_scratch0                                      
+                                                                 W: gru_kernel                 f32(192x256) (19)      
+                                                                 W: gru_recurrent              f32(192x64) (21)       
+                                                                 W: gru_bias                   f32(2x192) (18)        
+                                                                 O: gru_output0                f32(1x64) (20)         
+------ ----------------- ---- --------------- --------- -------- ----------------------------- ---------------------- 
+3      dense_dense       8    Dense           4160      16640    I: gru_output0                f32(1x64) (20)         
+                                                                 W: dense_dense_weights        f32(64x64) (16)        
+                                                                 W: dense_dense_bias           f32(64) (14)           
+                                                                 O: dense_dense_output         f32(1x64) (15)         
+------ ----------------- ---- --------------- --------- -------- ----------------------------- ---------------------- 
+4      dense             8    Nonlinearity    64        0        I: dense_dense_output         f32(1x64) (15)         
+                                                                 O: dense_output               f32(1x64) (17)         
+------ ----------------- ---- --------------- --------- -------- ----------------------------- ---------------------- 
+5      dense_1_dense     10   Dense           650       2600     I: dense_output               f32(1x64) (17)         
+                                                                 W: dense_1_dense_weights      f32(10x64) (12)        
+                                                                 W: dense_1_dense_bias         f32(10) (10)           
+                                                                 O: dense_1_dense_output       f32(1x10) (11)         
+------ ----------------- ---- --------------- --------- -------- ----------------------------- ---------------------- 
+6      dense_1           10   Nonlinearity    100       0        I: dense_1_dense_output       f32(1x10) (11)         
+                                                                 O: dense_1_output             f32(1x10) (13)         
+------ ----------------- ---- --------------- --------- -------- ----------------------------- ---------------------- 
+
+
+
+Number of operations per c-layer
+------- ------ -------------------------- ------------ -------------- 
+c_id    m_id   name (type)                         #op           type 
+------- ------ -------------------------- ------------ -------------- 
+0       2      conv2d_conv2d (Conv2D)        1,689,608   smul_f32_f32 
+1       4      conv2d_1_conv2d (Conv2D)      5,683,216   smul_f32_f32 
+2       7      gru (GRU)                     9,235,200   smul_f32_f32 
+3       8      dense_dense (Dense)               4,160   smul_f32_f32 
+4       8      dense (Nonlinearity)                 64     op_f32_f32 
+5       10     dense_1_dense (Dense)               650   smul_f32_f32 
+6       10     dense_1 (Nonlinearity)              100     op_f32_f32 
+------- ------ -------------------------- ------------ -------------- 
+total                                       16,612,998 
+
+Number of operation types
+---------------- ------------ ----------- 
+operation type              #           % 
+---------------- ------------ ----------- 
+smul_f32_f32       16,612,834      100.0% 
+op_f32_f32                164        0.0% 
+
+Complexity report (model)
+------ ----------------- ------------------------- ------------------------- -------- 
+m_id   name              c_macc                    c_rom                     c_id     
+------ ----------------- ------------------------- ------------------------- -------- 
+2      max_pooling2d     |||               10.2%   |                  0.1%   [0]      
+4      max_pooling2d_1   ||||||||||        34.2%   |                  1.7%   [1]      
+7      gru               ||||||||||||||||  55.6%   ||||||||||||||||  91.1%   [2]      
+8      dense_dense       |                  0.0%   ||                 6.1%   [3, 4]   
+10     dense_1_dense     |                  0.0%   |                  1.0%   [5, 6]   
+------ ----------------- ------------------------- ------------------------- -------- 
+macc=16,612,998 weights=271,528 act=162,884 ram_io=0
+ 
+ Requested memory size by section - "stm32f4" target
+ ------------------------------ -------- --------- ------- --------- 
+ module                             text    rodata    data       bss 
+ ------------------------------ -------- --------- ------- --------- 
+ NetworkRuntime1020_CM4_GCC.a     19,088         0       0         0 
+ ecophonic.o                         776        56   2,984       168 
+ ecophonic_data.o                     48        16      88         0 
+ lib (toolchain)*                  1,432        36       0         0 
+ ------------------------------ -------- --------- ------- --------- 
+ RT total**                       21,344       108   3,072       168 
+ ------------------------------ -------- --------- ------- --------- 
+ weights                               0   271,528       0         0 
+ activations                           0         0       0   162,884 
+ io                                    0         0       0         0 
+ ------------------------------ -------- --------- ------- --------- 
+ TOTAL                            21,344   271,636   3,072   163,052 
+ ------------------------------ -------- --------- ------- --------- 
+ *  toolchain objects (libm/libgcc*)
+ ** RT AI runtime objects (kernels+infrastructure)
+  
+  Summary - "stm32f4" target
+  -------------------------------------------------
+               FLASH (ro)     %*   RAM (rw)      % 
+  -------------------------------------------------
+  RT total         24,524   8.3%      3,240   2.0% 
+  -------------------------------------------------
+  TOTAL           296,052           166,124        
+  -------------------------------------------------
+  *  rt/total
+
+
+Generated files (7)
+---------------------------------------------------------------------- 
+C:\Users\adrie\.stm32cubemx\ecophonic_output\ecophonic_data_params.h   
+C:\Users\adrie\.stm32cubemx\ecophonic_output\ecophonic_data_params.c   
+C:\Users\adrie\.stm32cubemx\ecophonic_output\ecophonic_data.h          
+C:\Users\adrie\.stm32cubemx\ecophonic_output\ecophonic_data.c          
+C:\Users\adrie\.stm32cubemx\ecophonic_output\ecophonic_config.h        
+C:\Users\adrie\.stm32cubemx\ecophonic_output\ecophonic.h               
+C:\Users\adrie\.stm32cubemx\ecophonic_output\ecophonic.c               

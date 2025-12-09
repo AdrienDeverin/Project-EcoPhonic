@@ -1,0 +1,6 @@
+../Core/Src/psram.c:51:6:PSRAM_demo	8	static
+../Core/Src/psram.c:145:6:PSRAM_DMA_demo	8	static
+../Core/Src/psram.c:235:13:PSRAM_SetHint	16	static
+../Core/Src/psram.c:267:13:Fill_Buffer	32	static
+../Core/Src/psram.c:285:16:Buffercmp	24	static
+../Core/Src/psram.c:307:6:HAL_SRAM_DMA_XferCpltCallback	16	static
